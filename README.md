@@ -2,8 +2,8 @@
 
 A team task and project management REST API - think of it as a small, clean Jira-style backend. Users register and log in with JWT, create projects, invite teammates, and manage tasks with priorities, due dates, assignees and comments.
 
-**Live demo:** _<deployed URL goes here>_
-**Interactive API docs:** `<live URL>/docs` (auto-generated Swagger UI)
+**Live demo:** https://collabboard-api-4yq3.onrender.com
+**Interactive API docs:** https://collabboard-api-4yq3.onrender.com/docs (auto-generated Swagger UI)
 
 ## Tech stack
 
