@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://collabboard:collabboard@db:5432/collabboard
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: collabboard
+      POSTGRES_PASSWORD: collabboard
+      POSTGRES_DB: collabboard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
