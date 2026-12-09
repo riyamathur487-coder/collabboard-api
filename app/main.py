@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app.routers import auth, comments, projects, tasks
@@ -13,6 +14,16 @@ app = FastAPI(
 )
 
 Base.metadata.create_all(bind=engine)
+
+# Browser frontends (e.g. the Vercel-hosted CollabBoard web app) call this API
+# cross-origin. Bearer-token auth only, so an open CORS policy is safe here.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 API = "/api/v1"
 app.include_router(auth.router, prefix=API)
